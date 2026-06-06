@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', 'Space Grotesk', sans-serif;
+  background: #08090e;
+  color: #d0d7e2;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 背景网格 */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79, 209, 197, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 209, 197, 0.012) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 面板 */
+.panel {
+  background: rgba(16, 20, 31, 0.6);
+  border: 1px solid rgba(79, 209, 197, 0.06);
+  border-radius: 8px;
+}
+
+/* 按钮 */
+.btn {
+  background: transparent;
+  border: 1px solid rgba(79, 209, 197, 0.18);
+  color: #4fd1c5;
+  border-radius: 5px;
+  padding: 6px 16px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: rgba(79, 209, 197, 0.06); border-color: rgba(79, 209, 197, 0.35); }
+.btn:active { background: rgba(79, 209, 197, 0.1); }
+.btn.primary { background: rgba(79, 209, 197, 0.08); border-color: rgba(79, 209, 197, 0.3); }
+.btn.primary:hover { background: rgba(79, 209, 197, 0.14); }
+.btn.danger { border-color: rgba(252, 92, 101, 0.2); color: #fc5c65; }
+.btn.danger:hover { background: rgba(252, 92, 101, 0.06); border-color: rgba(252, 92, 101, 0.4); }
+.btn.success { border-color: rgba(104, 211, 145, 0.2); color: #68d391; }
+.btn.success:hover { background: rgba(104, 211, 145, 0.06); border-color: rgba(104, 211, 145, 0.4); }
+.btn:disabled { opacity: 0.2; cursor: not-allowed; }
+.btn:disabled:hover { background: transparent; border-color: rgba(79, 209, 197, 0.18); }
+
+/* 小按钮 */
+.btn-sm { padding: 4px 12px; font-size: 12px; }
+
+/* 字段标签 */
+.field-label { font-size: 13px; color: #8b95a8; font-weight: 500; letter-spacing: 0.03em; }
+.field-value { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #d0d7e2; }
+
+/* 进度条 */
+.progress-track { height: 3px; background: rgba(79, 209, 197, 0.06); border-radius: 1px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #4fd1c5, #68d391); border-radius: 1px; box-shadow: 0 0 6px rgba(79, 209, 197, 0.2); transition: width 0.3s ease; }
+
+/* 输入框 */
+.input-field {
+  background: rgba(8, 9, 14, 0.6);
+  border: 1px solid rgba(79, 209, 197, 0.06);
+  border-radius: 5px;
+  padding: 9px 12px;
+  color: #d0d7e2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+.input-field:focus { border-color: rgba(79, 209, 197, 0.25); }
+.input-field::placeholder { color: rgba(193, 201, 214, 0.25); }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(79, 209, 197, 0.08); border-radius: 2px; }
+
+/* 状态灯 */
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot.green { background: #68d391; box-shadow: 0 0 5px rgba(104, 211, 145, 0.4); }
+.dot.yellow { background: #ed8936; box-shadow: 0 0 5px rgba(237, 137, 54, 0.4); }
+.dot.red { background: #fc5c65; box-shadow: 0 0 5px rgba(252, 92, 101, 0.4); }
+
+/* 分隔线 */
+.divider { height: 1px; background: linear-gradient(to right, rgba(79, 209, 197, 0.08), rgba(79, 209, 197, 0.01), transparent); }
+.divider-v { width: 1px; background: linear-gradient(to bottom, rgba(79, 209, 197, 0.08), rgba(79, 209, 197, 0.01), transparent); }
+
+/* 网络状态详情弹窗 */
+.net-detail {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  background: rgba(16, 20, 31, 0.95);
+  border: 1px solid rgba(79, 209, 197, 0.08);
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-width: 260px;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.net-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+.net-detail-label { font-size: 12px; color: #8b95a8; }
+.net-detail-value { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d0d7e2; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
